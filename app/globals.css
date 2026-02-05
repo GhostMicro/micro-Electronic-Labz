@@ -1,0 +1,384 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-neon-pink: #cc0058;
+  --color-neon-cyan: #00c4cc;
+  --color-neon-purple: #8f2bc2;
+  --color-neon-green: #2ecc11;
+  --color-neon-yellow: #ccca01;
+  --color-neon-orange: #ff6600;
+  --color-neon-blue: #0066ff;
+
+  --animate-neon-pulse: neon-pulse 2s ease-in-out infinite;
+  --animate-neon-flicker: neon-flicker 3s linear infinite;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Neon Glow Theme Variables - Reduced Brightness */
+html {
+  --background: #272727;
+  --foreground: #ffffff;
+
+  /* Neon Colors - ลดความสว่างลง 40-50% */
+  --neon-pink: #cc0058;
+  --neon-cyan: #00c4cc;
+  --neon-purple: #8f2bc2;
+  --neon-green: #2ecc11;
+  --neon-yellow: #ccca01;
+  --neon-orange: #ff6600;
+  --neon-blue: #0066ff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Neon Glow Animations */
+@keyframes neon-pulse {
+
+  0%,
+  70% {
+    filter: brightness(0.8) drop-shadow(0 0 3px currentColor);
+  }
+
+  30% {
+    filter: brightness(1) drop-shadow(0 0 12px currentColor);
+  }
+}
+
+@keyframes neon-flicker {
+
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
+  }
+
+  20%,
+  24%,
+  55% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+}
+
+@keyframes border-rotate {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes glow-pulse-pink {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 2px var(--neon-pink),
+      0 0 4px var(--neon-pink),
+      0 0 8px var(--neon-pink),
+      0 0 16px var(--neon-pink);
+  }
+
+  50% {
+    box-shadow:
+      0 0 4px var(--neon-pink),
+      0 0 8px var(--neon-pink),
+      0 0 16px var(--neon-pink),
+      0 0 32px var(--neon-pink);
+  }
+}
+
+@keyframes glow-pulse-cyan {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 2px var(--neon-cyan),
+      0 0 4px var(--neon-cyan),
+      0 0 8px var(--neon-cyan),
+      0 0 16px var(--neon-cyan);
+  }
+
+  50% {
+    box-shadow:
+      0 0 4px var(--neon-cyan),
+      0 0 8px var(--neon-cyan),
+      0 0 16px var(--neon-cyan),
+      0 0 32px var(--neon-cyan);
+  }
+}
+
+@keyframes glow-pulse-purple {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 2px var(--neon-purple),
+      0 0 4px var(--neon-purple),
+      0 0 8px var(--neon-purple),
+      0 0 16px var(--neon-purple);
+  }
+
+  50% {
+    box-shadow:
+      0 0 4px var(--neon-purple),
+      0 0 8px var(--neon-purple),
+      0 0 16px var(--neon-purple),
+      0 0 32px var(--neon-purple);
+  }
+}
+
+@keyframes glow-pulse-green {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 2px var(--neon-green),
+      0 0 4px var(--neon-green),
+      0 0 8px var(--neon-green),
+      0 0 16px var(--neon-green);
+  }
+
+  50% {
+    box-shadow:
+      0 0 4px var(--neon-green),
+      0 0 8px var(--neon-green),
+      0 0 16px var(--neon-green),
+      0 0 32px var(--neon-green);
+  }
+}
+
+@keyframes glow-pulse-orange {
+
+  0%,
+  100% {
+    box-shadow: 0 0 2px var(--neon-orange), 0 0 4px var(--neon-orange), 0 0 8px var(--neon-orange), 0 0 16px var(--neon-orange);
+  }
+
+  50% {
+    box-shadow: 0 0 4px var(--neon-orange), 0 0 8px var(--neon-orange), 0 0 16px var(--neon-orange), 0 0 32px var(--neon-orange);
+  }
+}
+
+@keyframes glow-pulse-yellow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 2px var(--neon-yellow), 0 0 4px var(--neon-yellow), 0 0 8px var(--neon-yellow), 0 0 16px var(--neon-yellow);
+  }
+
+  50% {
+    box-shadow: 0 0 4px var(--neon-yellow), 0 0 8px var(--neon-yellow), 0 0 16px var(--neon-yellow), 0 0 32px var(--neon-yellow);
+  }
+}
+
+@keyframes rainbow-border {
+  0% {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 4px var(--neon-pink), 0 0 8px var(--neon-pink);
+  }
+
+  16.66% {
+    border-color: var(--neon-orange);
+    box-shadow: 0 0 4px var(--neon-orange), 0 0 8px var(--neon-orange);
+  }
+
+  33.33% {
+    border-color: var(--neon-yellow);
+    box-shadow: 0 0 4px var(--neon-yellow), 0 0 8px var(--neon-yellow);
+  }
+
+  50% {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 4px var(--neon-green), 0 0 8px var(--neon-green);
+  }
+
+  66.66% {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 4px var(--neon-cyan), 0 0 8px var(--neon-cyan);
+  }
+
+  83.33% {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 4px var(--neon-purple), 0 0 8px var(--neon-purple);
+  }
+
+  100% {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 4px var(--neon-pink), 0 0 8px var(--neon-pink);
+  }
+}
+
+/* Utility Classes */
+.neon-text-pink {
+  color: var(--neon-pink);
+  text-shadow:
+    0 0 1px var(--neon-pink),
+    0 0 3px var(--neon-pink),
+    0 0 6px var(--neon-pink),
+    0 0 12px var(--neon-pink);
+}
+
+.neon-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 1px var(--neon-cyan),
+    0 0 3px var(--neon-cyan),
+    0 0 6px var(--neon-cyan),
+    0 0 12px var(--neon-cyan);
+}
+
+.neon-text-purple {
+  color: var(--neon-purple);
+  text-shadow:
+    0 0 1px var(--neon-purple),
+    0 0 3px var(--neon-purple),
+    0 0 6px var(--neon-purple),
+    0 0 12px var(--neon-purple);
+}
+
+.neon-text-green {
+  color: var(--neon-green);
+  text-shadow:
+    0 0 1px var(--neon-green),
+    0 0 3px var(--neon-green),
+    0 0 6px var(--neon-green),
+    0 0 12px var(--neon-green);
+}
+
+.neon-text-orange {
+  color: var(--neon-orange);
+  text-shadow: 0 0 1px var(--neon-orange), 0 0 3px var(--neon-orange), 0 0 6px var(--neon-orange), 0 0 12px var(--neon-orange);
+}
+
+.neon-text-yellow {
+  color: var(--neon-yellow);
+  text-shadow: 0 0 1px var(--neon-yellow), 0 0 3px var(--neon-yellow), 0 0 6px var(--neon-yellow), 0 0 12px var(--neon-yellow);
+}
+
+.neon-text-blue {
+  color: var(--neon-blue);
+  text-shadow: 0 0 1px var(--neon-blue), 0 0 3px var(--neon-blue), 0 0 6px var(--neon-blue), 0 0 12px var(--neon-blue);
+}
+
+.neon-border-pink {
+  border: 2px solid var(--neon-pink);
+  box-shadow:
+    0 0 2px var(--neon-pink),
+    0 0 4px var(--neon-pink),
+    0 0 8px var(--neon-pink),
+    inset 0 0 4px rgba(204, 0, 88, 0.1);
+}
+
+.neon-border-cyan {
+  border: 2px solid var(--neon-cyan);
+  box-shadow:
+    0 0 2px var(--neon-cyan),
+    0 0 4px var(--neon-cyan),
+    0 0 8px var(--neon-cyan),
+    inset 0 0 4px rgba(0, 196, 204, 0.1);
+}
+
+.neon-border-purple {
+  border: 2px solid var(--neon-purple);
+  box-shadow:
+    0 0 2px var(--neon-purple),
+    0 0 4px var(--neon-purple),
+    0 0 8px var(--neon-purple),
+    inset 0 0 4px rgba(143, 43, 194, 0.1);
+}
+
+.neon-border-green {
+  border: 2px solid var(--neon-green);
+  box-shadow:
+    0 0 2px var(--neon-green),
+    0 0 4px var(--neon-green),
+    0 0 8px var(--neon-green),
+    inset 0 0 4px rgba(46, 204, 17, 0.1);
+}
+
+.neon-border-orange {
+  border: 2px solid var(--neon-orange);
+  box-shadow: 0 0 2px var(--neon-orange), 0 0 4px var(--neon-orange), 0 0 8px var(--neon-orange), inset 0 0 4px rgba(255, 102, 0, 0.1);
+}
+
+.neon-border-yellow {
+  border: 2px solid var(--neon-yellow);
+  box-shadow: 0 0 2px var(--neon-yellow), 0 0 4px var(--neon-yellow), 0 0 8px var(--neon-yellow), inset 0 0 4px rgba(204, 202, 1, 0.1);
+}
+
+.neon-border-blue {
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 2px var(--neon-blue), 0 0 4px var(--neon-blue), 0 0 8px var(--neon-blue), inset 0 0 4px rgba(0, 102, 255, 0.1);
+}
+
+.neon-border-rainbow {
+  border: 2px solid var(--neon-pink);
+  animation: rainbow-border 6s linear infinite;
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 3s linear infinite;
+}
+
+.animate-glow-pulse-pink {
+  animation: glow-pulse-pink 2s ease-in-out infinite;
+}
+
+.animate-glow-pulse-cyan {
+  animation: glow-pulse-cyan 2s ease-in-out infinite;
+}
+
+.animate-glow-pulse-purple {
+  animation: glow-pulse-purple 2s ease-in-out infinite;
+}
+
+.animate-glow-pulse-green {
+  animation: glow-pulse-green 2s ease-in-out infinite;
+}
+
+.animate-glow-pulse-orange {
+  animation: glow-pulse-orange 2s ease-in-out infinite;
+}
+
+.animate-glow-pulse-yellow {
+  animation: glow-pulse-yellow 2s ease-in-out infinite;
+}
+
+/* Neon Background Grid */
+.neon-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  position: relative;
+}
+
+.neon-grid-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+  pointer-events: none;
+}
