@@ -2,101 +2,167 @@ import Link from "next/link";
 
 export default function BasicsPage() {
     return (
-        <div className="container mx-auto px-6 py-12">
-            <header className="mb-16 text-center">
-                <h1 className="text-4xl md:text-5xl font-bold font-outfit text-white dark:text-white light:text-black mb-4">Learning Path</h1>
-                <p className="text-zinc-400 dark:text-zinc-400 light:text-zinc-600 max-w-2xl mx-auto">From basic circuits to advanced systems. Our curriculum blends theory and hands-on practice to build real skills.</p>
-            </header>
+        <div className="min-h-screen bg-black pt-16">
+            <div className="container mx-auto px-6 py-16">
+                <header className="mb-20 text-center">
+                    <h1 className="text-5xl md:text-6xl font-bold font-outfit text-white mb-4">
+                        Learn <span className="neon-text-cyan">Electronics</span> Fundamentals
+                    </h1>
+                    <p className="text-zinc-400 max-w-3xl mx-auto text-lg">
+                        Master the building blocks of electronics. From circuits and components to microcontrollers and systems design. A structured learning path designed for everyone.
+                    </p>
+                </header>
 
-            <div className="space-y-24">
-                {/* Section 1: The Circuit */}
-                <section className="grid md:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <div className="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 text-2xl">⚡</div>
-                        <h2 className="text-3xl font-bold text-white dark:text-white light:text-black mb-4">Circuits</h2>
-                        <p className="text-zinc-400 dark:text-zinc-400 light:text-zinc-600 mb-6 leading-relaxed">
-                            All electronics work using circuits—closed loops where electricity flows.
-                            Think of it like water flowing through pipes.
-                        </p>
-                        <Link href="/lab" className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium mb-6 group">
-                            Open Circuit Lab
-                            <span className="group-hover:translate-x-1 transition-transform">→</span>
-                        </Link>
-                        <ul className="space-y-3">
-                            <Concept title="Voltage (V)" desc="The pressure pushing electricity" />
-                            <Concept title="Current (I)" desc="The rate of electrical flow" />
-                            <Concept title="Resistance (R)" desc="What slows the flow" />
-                        </ul>
-                    </div>
-                    <div className="bg-zinc-900 dark:bg-zinc-900 light:bg-gray-200 rounded-2xl p-8 border border-zinc-800 dark:border-zinc-800 light:border-gray-300">
-                        <div className="aspect-square bg-black dark:bg-black light:bg-gray-300 rounded-xl flex items-center justify-center border border-zinc-800 dark:border-zinc-800 light:border-gray-400 text-zinc-600 dark:text-zinc-600 light:text-gray-500 font-mono text-sm">
-                            [Circuit Diagram]
+                <div className="space-y-32">
+                    {/* Section 1: The Circuit */}
+                    <section className="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div className="inline-flex items-center gap-3 mb-6">
+                                <div className="w-12 h-12 rounded-lg bg-neon-cyan/10 flex items-center justify-center neon-text-cyan neon-border-cyan border text-2xl">⚡</div>
+                                <span className="neon-text-cyan font-bold text-sm">Module 1</span>
+                            </div>
+                            <h2 className="text-4xl font-bold text-white mb-4">Electric Circuits</h2>
+                            <p className="text-zinc-400 mb-6 leading-relaxed text-lg">
+                                All electronics work using circuits—closed loops where electricity flows. Think of it like water flowing through pipes. Understanding circuits is the foundation of everything else.
+                            </p>
+                            <Link href="/lab" className="inline-flex items-center gap-2 neon-text-cyan hover:neon-text-pink font-bold mb-8 group">
+                                <span>Open Interactive Circuit Lab</span>
+                                <span className="group-hover:translate-x-1 transition-transform">→</span>
+                            </Link>
+                            <div className="bg-black/50 neon-border-cyan border rounded-2xl p-6">
+                                <h3 className="text-white font-bold mb-4">Key Concepts:</h3>
+                                <ul className="space-y-4">
+                                    <Concept title="Voltage (V)" desc="The pressure pushing electricity through a circuit. Higher voltage = more power." />
+                                    <Concept title="Current (I)" desc="The flow of electrons. Measured in Amperes (A). Like water flow rate." />
+                                    <Concept title="Resistance (R)" desc="Opposition to current flow. Measured in Ohms (Ω). Like friction in pipes." />
+                                    <Concept title="Ohm's Law" desc="V = I × R. The fundamental relationship between voltage, current, and resistance." />
+                                    <Concept title="Power (P)" desc="Energy consumed per second. P = V × I. Measured in Watts (W)." />
+                                </ul>
+                            </div>
                         </div>
-                    </div>
-                </section>
+                        <div className="bg-gradient-to-br from-neon-cyan/20 to-neon-purple/20 rounded-2xl p-8 border neon-border-cyan">
+                            <div className="aspect-video bg-black rounded-xl flex items-center justify-center neon-border-cyan border">
+                                <div className="text-center text-zinc-600">
+                                    <div className="text-4xl mb-2">⚡</div>
+                                    <div className="font-mono text-sm">Interactive Circuit Diagram</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
 
-                {/* Section 2: Programming Fundamentals */}
-                <section className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="bg-zinc-900 dark:bg-zinc-900 light:bg-gray-200 rounded-2xl p-8 border border-zinc-800 dark:border-zinc-800 light:border-gray-300">
-                        <div className="aspect-square bg-black dark:bg-black light:bg-gray-300 rounded-xl flex items-center justify-center border border-zinc-800 dark:border-zinc-800 light:border-gray-400 text-zinc-600 dark:text-zinc-600 light:text-gray-500 font-mono text-sm">
-                            [Code Example]
+                    {/* Section 2: Components */}
+                    <section className="grid md:grid-cols-2 gap-12 items-center">
+                        <div className="bg-gradient-to-br from-neon-purple/20 to-neon-pink/20 rounded-2xl p-8 border neon-border-purple">
+                            <div className="aspect-video bg-black rounded-xl flex items-center justify-center neon-border-purple border">
+                                <div className="text-center text-zinc-600">
+                                    <div className="text-4xl mb-2">🔌</div>
+                                    <div className="font-mono text-sm">Electronic Components</div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div className="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 mb-6 text-2xl">💻</div>
-                        <h2 className="text-3xl font-bold text-white dark:text-white light:text-black mb-4">Programming Fundamentals</h2>
-                        <p className="text-zinc-400 dark:text-zinc-400 light:text-zinc-600 mb-6 leading-relaxed">
-                            C++ and Python are the languages of embedded systems. Control hardware with code and solve problems programmatically.
-                        </p>
-                        <ul className="space-y-3">
-                            <Concept title="Logic" desc="If-else, loops, conditions" />
-                            <Concept title="Functions" desc="Reusable blocks of code" />
-                            <Concept title="Libraries" desc="Pre-built code for common tasks" />
-                        </ul>
-                    </div>
-                </section>
+                        <div>
+                            <div className="inline-flex items-center gap-3 mb-6">
+                                <div className="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center neon-text-purple neon-border-purple border text-2xl">🔌</div>
+                                <span className="neon-text-purple font-bold text-sm">Module 2</span>
+                            </div>
+                            <h2 className="text-4xl font-bold text-white mb-4">Electronic Components</h2>
+                            <p className="text-zinc-400 mb-6 leading-relaxed text-lg">
+                                Electronics is made of components that control, transform, and protect electricity. Each component has a specific job to do in a circuit.
+                            </p>
+                            <div className="bg-black/50 neon-border-purple border rounded-2xl p-6">
+                                <h3 className="text-white font-bold mb-4">Common Components:</h3>
+                                <ul className="space-y-4">
+                                    <Concept title="Resistor" desc="Limits current flow. Prevents components from burning out." />
+                                    <Concept title="Capacitor" desc="Stores electrical energy. Smooths voltage and filters signals." />
+                                    <Concept title="Inductor" desc="Stores energy in a magnetic field. Used in power supplies." />
+                                    <Concept title="Diode" desc="Allows current in one direction only. Converts AC to DC." />
+                                    <Concept title="Transistor" desc="Amplifies or switches electrical signals. The building block of all digital circuits." />
+                                    <Concept title="LED" desc="Light Emitting Diode. Converts electrical current to light." />
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
 
-                {/* Section 3: Digital Electronics */}
-                <section className="grid md:grid-cols-2 gap-12 items-center md:flex-row-reverse">
-                    <div className="bg-zinc-900 dark:bg-zinc-900 light:bg-gray-200 rounded-2xl p-8 border border-zinc-800 dark:border-zinc-800 light:border-gray-300">
-                        <div className="aspect-square bg-black dark:bg-black light:bg-gray-300 rounded-xl flex items-center justify-center border border-zinc-800 dark:border-zinc-800 light:border-gray-400 text-zinc-600 dark:text-zinc-600 light:text-gray-500 font-mono text-sm">
-                            [Digital Circuit Diagram]
+                    {/* Section 3: Microcontrollers */}
+                    <section className="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div className="inline-flex items-center gap-3 mb-6">
+                                <div className="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center neon-text-pink neon-border-pink border text-2xl">🤖</div>
+                                <span className="neon-text-pink font-bold text-sm">Module 3</span>
+                            </div>
+                            <h2 className="text-4xl font-bold text-white mb-4">Microcontrollers & Programming</h2>
+                            <p className="text-zinc-400 mb-6 leading-relaxed text-lg">
+                                Microcontrollers are tiny computers that run your electronics. They read sensors, make decisions, and control devices. You'll learn to program them using C/C++ and Arduino.
+                            </p>
+                            <div className="bg-black/50 neon-border-pink border rounded-2xl p-6">
+                                <h3 className="text-white font-bold mb-4">Key Topics:</h3>
+                                <ul className="space-y-4">
+                                    <Concept title="Arduino Basics" desc="Open-source platform. Easy to learn. Widely used in projects." />
+                                    <Concept title="Programming Logic" desc="If-else, loops, conditions. Making decisions in code." />
+                                    <Concept title="Digital I/O" desc="Reading buttons, turning on LEDs. Simple input/output." />
+                                    <Concept title="Analog Sensors" desc="Reading analog values. Temperature, light, distance sensors." />
+                                    <Concept title="Libraries" desc="Pre-written code for common tasks. Save time, avoid bugs." />
+                                </ul>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <div className="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 mb-6 text-2xl">🔢</div>
-                        <h2 className="text-3xl font-bold text-white dark:text-white light:text-black mb-4">Digital Electronics</h2>
-                        <p className="text-zinc-400 dark:text-zinc-400 light:text-zinc-600 mb-6 leading-relaxed">
-                            Learn how computers think in 0s and 1s. Logic gates and circuits that form the foundation of all digital devices.
-                        </p>
-                        <ul className="space-y-3">
-                            <Concept title="Logic Gates" desc="AND, OR, NOT operations" />
-                            <Concept title="Boolean Algebra" desc="Digital logic rules" />
-                            <Concept title="Flip-Flops" desc="Digital memory elements" />
-                        </ul>
-                    </div>
-                </section>
+                        <div className="bg-gradient-to-br from-neon-pink/20 to-neon-green/20 rounded-2xl p-8 border neon-border-pink">
+                            <div className="aspect-video bg-black rounded-xl flex items-center justify-center neon-border-pink border">
+                                <div className="text-center text-zinc-600">
+                                    <div className="text-4xl mb-2">💻</div>
+                                    <div className="font-mono text-sm">Code Editor & Simulator</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
 
-                {/* Section 4: IoT & Connectivity */}
-                <section className="grid md:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <div className="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 mb-6 text-2xl">🌐</div>
-                        <h2 className="text-3xl font-bold text-white dark:text-white light:text-black mb-4">IoT & Connectivity</h2>
-                        <p className="text-zinc-400 dark:text-zinc-400 light:text-zinc-600 mb-6 leading-relaxed">
-                            Connect devices to the internet and cloud platforms. Build smart systems that communicate and respond to the real world.
-                        </p>
-                        <ul className="space-y-3">
-                            <Concept title="WiFi & Bluetooth" desc="Wireless communication protocols" />
-                            <Concept title="Cloud Services" desc="Send data to servers and apps" />
-                            <Concept title="Sensors & Actuators" desc="Sense and control your environment" />
-                        </ul>
-                    </div>
-                    <div className="bg-zinc-900 dark:bg-zinc-900 light:bg-gray-200 rounded-2xl p-8 border border-zinc-800 dark:border-zinc-800 light:border-gray-300">
-                        <div className="aspect-square bg-black dark:bg-black light:bg-gray-300 rounded-xl flex items-center justify-center border border-zinc-800 dark:border-zinc-800 light:border-gray-400 text-zinc-600 dark:text-zinc-600 light:text-gray-500 font-mono text-sm">
-                            [IoT System Architecture]
+                    {/* Section 4: Systems Design */}
+                    <section className="grid md:grid-cols-2 gap-12 items-center">
+                        <div className="bg-gradient-to-br from-neon-green/20 to-neon-cyan/20 rounded-2xl p-8 border neon-border-green">
+                            <div className="aspect-video bg-black rounded-xl flex items-center justify-center neon-border-green border">
+                                <div className="text-center text-zinc-600">
+                                    <div className="text-4xl mb-2">🌐</div>
+                                    <div className="font-mono text-sm">IoT Systems & Networks</div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </section>
+                        <div>
+                            <div className="inline-flex items-center gap-3 mb-6">
+                                <div className="w-12 h-12 rounded-lg bg-neon-green/10 flex items-center justify-center neon-text-green neon-border-green border text-2xl">🌐</div>
+                                <span className="neon-text-green font-bold text-sm">Module 4</span>
+                            </div>
+                            <h2 className="text-4xl font-bold text-white mb-4">IoT & Connected Systems</h2>
+                            <p className="text-zinc-400 mb-6 leading-relaxed text-lg">
+                                Take your projects to the next level. Connect devices to the internet, cloud platforms, and mobile apps. Build smart systems that work together.
+                            </p>
+                            <div className="bg-black/50 neon-border-green border rounded-2xl p-6">
+                                <h3 className="text-white font-bold mb-4">Advanced Topics:</h3>
+                                <ul className="space-y-4">
+                                    <Concept title="WiFi & Bluetooth" desc="Wireless communication. ESP8266, ESP32 boards." />
+                                    <Concept title="MQTT Protocol" desc="Lightweight messaging. Publish-subscribe communication." />
+                                    <Concept title="Cloud Integration" desc="Connect to Firebase, AWS, Azure. Store and analyze data." />
+                                    <Concept title="Mobile Apps" desc="Control your devices from your phone or computer." />
+                                    <Concept title="Data Visualization" desc="See your sensor data in real-time on dashboards." />
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA Section */}
+                    <section className="bg-gradient-to-r from-neon-cyan/10 to-neon-pink/10 border neon-border-cyan rounded-2xl p-12 text-center">
+                        <h2 className="text-3xl font-bold text-white mb-4">Ready to Start Learning?</h2>
+                        <p className="text-zinc-400 mb-8 max-w-xl mx-auto">
+                            These fundamentals will prepare you for advanced projects and real-world applications. Start with Module 1 or choose a topic that interests you.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                            <Link href="/projects" className="px-8 py-3 rounded-full neon-border-pink bg-neon-pink/10 text-neon-pink font-bold transition-all hover:scale-105 hover:bg-neon-pink/20">
+                                Explore Projects
+                            </Link>
+                            <Link href="/lab" className="px-8 py-3 rounded-full neon-border-cyan bg-neon-cyan/10 text-neon-cyan font-bold transition-all hover:scale-105 hover:bg-neon-cyan/20">
+                                Open Lab
+                            </Link>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
     );
@@ -105,9 +171,9 @@ export default function BasicsPage() {
 function Concept({ title, desc }: { title: string, desc: string }) {
     return (
         <li className="flex gap-3">
-            <div className="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2.5 shrink-0"></div>
+            <div className="w-2 h-2 rounded-full neon-text-cyan mt-2.5 shrink-0 bg-neon-cyan"></div>
             <div>
-                <span className="text-white dark:text-white light:text-black font-medium">{title}:</span> <span className="text-zinc-400 dark:text-zinc-400 light:text-zinc-600">{desc}</span>
+                <span className="text-white font-medium">{title}:</span> <span className="text-zinc-400">{desc}</span>
             </div>
         </li>
     );
